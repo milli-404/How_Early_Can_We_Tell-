@@ -1,0 +1,16 @@
+flowchart TD
+    A["MAST-Data"] --> B["Load and inspect"]
+    B --> C["Flatten traces and annotations"]
+    C --> D["Build binary failure-annotation label"]
+    D --> E["Parquet dataset"]
+    E --> F["Spark local session"]
+    F --> G["Create 10–100% trace prefixes"]
+    G --> H["Extract text, structural, and metadata features"]
+    H --> I["Class-weighted Logistic Regression"]
+    I --> J["LOFO and within-framework evaluation"]
+    J --> K["AUROC and baseline comparisons"]
+    C --> L["Failure-mode indicator columns"]
+    L --> M["FP-Growth"]
+    M --> N["Frequent itemsets and association rules"]
+    K --> O["CSV results and plots"]
+    N --> O
